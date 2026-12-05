@@ -1,0 +1,12 @@
+[project]
+name = "subtext-signal-taxonomy-mcp"
+version = "0.1.0"
+description = "Local MCP lookup for the group counts of Subtext's public signal taxonomy"
+requires-python = ">=3.11"
+dependencies = ["mcp>=2.3,<3", "pydantic>=2.11,<3"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["test_server.py"]
