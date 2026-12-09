@@ -5,7 +5,7 @@
   "owner": "madfam-org/subtext",
   "coverage": "partial",
   "source_revision": "8e7d3ced4d0e775077bd547af627ab547af16b7c",
-  "observed_at": "2026-12-09T13:17:33+00:00",
+  "observed_at": "2026-12-09T18:18:07+00:00",
   "capabilities": [
     {
       "id": "session-transcript",
@@ -78,6 +78,78 @@
           "transport": "stdio",
           "setup": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/scripts/mcp-server/README.md",
           "first_action": "get_signal_taxonomy_counts({})"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "self-host-api",
+      "label": "API autohospedada",
+      "job": "Iniciar la API en una instalación propia con los servicios definidos en Compose.",
+      "audience": "operator",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/docker-compose.yml",
+      "surfaces": [
+        {
+          "kind": "cli",
+          "entry": "docker compose up api",
+          "action": "run",
+          "access": "local_operator",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "audio-upload",
+      "label": "Carga de audio",
+      "job": "Cargar audio en una sesión autorizada para su procesamiento.",
+      "audience": "workspace_member",
+      "lifecycle": "demo",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/src/subtext/api/routes/sessions.py",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "POST /api/v1/sessions/{session_id}/upload",
+          "action": "write",
+          "access": "authenticated",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "session-signals",
+      "label": "Señales de una sesión",
+      "job": "Consultar señales extraídas y asociadas con una sesión autorizada.",
+      "audience": "workspace_member",
+      "lifecycle": "demo",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/src/subtext/api/routes/sessions.py",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/v1/sessions/{session_id}/signals",
+          "action": "read",
+          "access": "authenticated",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "session-insights",
+      "label": "Resumen de sesión",
+      "job": "Consultar las observaciones disponibles para una sesión autorizada.",
+      "audience": "workspace_member",
+      "lifecycle": "demo",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/src/subtext/api/routes/sessions.py",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/v1/sessions/{session_id}/insights",
+          "action": "read",
+          "access": "authenticated",
+          "observed": "source_reviewed"
         }
       ],
       "offers": []
