@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "product": "subtext",
+  "service": "subtext",
+  "owner": "madfam-org/subtext",
+  "coverage": "partial",
+  "source_revision": "8e7d3ced4d0e775077bd547af627ab547af16b7c",
+  "observed_at": "2026-12-09T13:17:33+00:00",
+  "capabilities": [
+    {
+      "id": "session-transcript",
+      "label": "Transcripción de una sesión",
+      "job": "Consultar la transcripción disponible para una sesión autorizada.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/src/subtext/api/routes/sessions.py",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/v1/sessions/{session_id}/transcript",
+          "action": "read",
+          "access": "authenticated",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "signal-types",
+      "label": "Tipos de señales",
+      "job": "Consultar las categorías de señales que reconoce la aplicación.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/src/subtext/api/routes/signals.py",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/v1/signals/types",
+          "action": "read",
+          "access": "authenticated",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "plan-limits",
+      "label": "Límites de los planes",
+      "job": "Comparar los límites de uso definidos por el servicio de suscripciones.",
+      "audience": "public",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/src/subtext/api/routes/billing.py",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/v1/billing/tiers",
+          "action": "read",
+          "access": "public",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "taxonomy-counts",
+      "label": "Conteo de tipos de señal",
+      "job": "Obtener conteos agregados de la taxonomía desde un cliente MCP local.",
+      "audience": "public",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/scripts/mcp-server/server.py",
+      "surfaces": [
+        {
+          "kind": "mcp",
+          "entry": "get_signal_taxonomy_counts",
+          "action": "read",
+          "access": "local_stdio",
+          "observed": "source_reviewed",
+          "transport": "stdio",
+          "setup": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/scripts/mcp-server/README.md",
+          "first_action": "get_signal_taxonomy_counts({})"
+        }
+      ],
+      "offers": []
+    }
+  ]
+}
