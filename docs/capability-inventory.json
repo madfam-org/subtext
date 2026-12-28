@@ -4,23 +4,25 @@
   "service": "subtext",
   "owner": "madfam-org/subtext",
   "coverage": "partial",
-  "source_revision": "8e7d3ced4d0e775077bd547af627ab547af16b7c",
-  "observed_at": "2026-12-09T18:18:07+00:00",
+  "source_revision": "55e3283df1be93e81dd282ce3b4d08a229e8f7a7",
+  "observed_at": "2026-12-28T08:30:18+00:00",
   "capabilities": [
     {
       "id": "session-transcript",
       "label": "Transcripción de una sesión",
       "job": "Consultar la transcripción disponible para una sesión autorizada.",
       "audience": "workspace_member",
-      "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/src/subtext/api/routes/sessions.py",
+      "lifecycle": "demo",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/api/routes/sessions.py#L378-L402",
       "surfaces": [
         {
           "kind": "api",
           "entry": "GET /api/v1/sessions/{session_id}/transcript",
           "action": "read",
           "access": "authenticated",
-          "observed": "source_reviewed"
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/api/routes/sessions.py#L99-L101",
+          "setup": "La demostración conserva las sesiones de la organización en la memoria del proceso. Los resultados dependen del procesamiento. Se requiere una sesión completada."
         }
       ],
       "offers": []
@@ -31,14 +33,16 @@
       "job": "Consultar las categorías de señales que reconoce la aplicación.",
       "audience": "workspace_member",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/src/subtext/api/routes/signals.py",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/api/routes/signals.py#L16-L34",
       "surfaces": [
         {
           "kind": "api",
           "entry": "GET /api/v1/signals/types",
           "action": "read",
           "access": "authenticated",
-          "observed": "source_reviewed"
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/pipeline/signals.py#L331-L351",
+          "setup": "Consulta las definiciones de las señales del catálogo con una cuenta autorizada."
         }
       ],
       "offers": []
@@ -49,14 +53,16 @@
       "job": "Comparar los límites de uso definidos por el servicio de suscripciones.",
       "audience": "public",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/src/subtext/api/routes/billing.py",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/api/routes/billing.py#L101-L124",
       "surfaces": [
         {
           "kind": "api",
           "entry": "GET /api/v1/billing/tiers",
           "action": "read",
           "access": "public",
-          "observed": "source_reviewed"
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/api/routes/billing.py#L101-L124",
+          "setup": "Compara los límites publicados por plan. La consulta no verifica la suscripción de una cuenta."
         }
       ],
       "offers": []
@@ -67,7 +73,7 @@
       "job": "Obtener conteos agregados de la taxonomía desde un cliente MCP local.",
       "audience": "public",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/scripts/mcp-server/server.py",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/scripts/mcp-server/server.py#L156-L174",
       "surfaces": [
         {
           "kind": "mcp",
@@ -76,8 +82,10 @@
           "access": "local_stdio",
           "observed": "source_reviewed",
           "transport": "stdio",
-          "setup": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/scripts/mcp-server/README.md",
-          "first_action": "get_signal_taxonomy_counts({})"
+          "setup": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/scripts/mcp-server/README.md#L9-L23",
+          "first_action": "get_signal_taxonomy_counts({})",
+          "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/scripts/mcp-server/server.py#L210-L217",
+          "server": "subtext-signal-taxonomy"
         }
       ],
       "offers": []
@@ -88,14 +96,16 @@
       "job": "Iniciar la API en una instalación propia con los servicios definidos en Compose.",
       "audience": "operator",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/docker-compose.yml",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/docker-compose.yml#L3-L73",
       "surfaces": [
         {
           "kind": "cli",
           "entry": "docker compose up api",
           "action": "run",
           "access": "local_operator",
-          "observed": "source_reviewed"
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/docker-compose.yml#L3-L73",
+          "setup": "Revisa los requisitos de la instalación local y sus dependencias antes de iniciar la API con Compose."
         }
       ],
       "offers": []
@@ -106,14 +116,16 @@
       "job": "Cargar audio en una sesión autorizada para su procesamiento.",
       "audience": "workspace_member",
       "lifecycle": "demo",
-      "evidence_url": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/src/subtext/api/routes/sessions.py",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/api/routes/sessions.py#L269-L275",
       "surfaces": [
         {
           "kind": "api",
           "entry": "POST /api/v1/sessions/{session_id}/upload",
           "action": "write",
           "access": "authenticated",
-          "observed": "source_reviewed"
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/api/routes/sessions.py#L224-L254",
+          "setup": "Solo en una sesión pendiente y autorizada. La carga inicia el procesamiento en segundo plano y puede dar lugar a una notificación."
         }
       ],
       "offers": []
@@ -124,14 +136,16 @@
       "job": "Consultar señales extraídas y asociadas con una sesión autorizada.",
       "audience": "workspace_member",
       "lifecycle": "demo",
-      "evidence_url": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/src/subtext/api/routes/sessions.py",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/api/routes/sessions.py#L326-L332",
       "surfaces": [
         {
           "kind": "api",
           "entry": "GET /api/v1/sessions/{session_id}/signals",
           "action": "read",
           "access": "authenticated",
-          "observed": "source_reviewed"
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/api/routes/sessions.py#L406-L434",
+          "setup": "La demostración conserva las sesiones de la organización en la memoria del proceso. Los resultados dependen del procesamiento. La consulta permite filtrar las señales disponibles por tipo y umbral de confianza."
         }
       ],
       "offers": []
@@ -142,14 +156,85 @@
       "job": "Consultar las observaciones disponibles para una sesión autorizada.",
       "audience": "workspace_member",
       "lifecycle": "demo",
-      "evidence_url": "https://github.com/madfam-org/subtext/blob/8e7d3ced4d0e775077bd547af627ab547af16b7c/src/subtext/api/routes/sessions.py",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/api/routes/sessions.py#L326-L332",
       "surfaces": [
         {
           "kind": "api",
           "entry": "GET /api/v1/sessions/{session_id}/insights",
           "action": "read",
           "access": "authenticated",
-          "observed": "source_reviewed"
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/api/routes/sessions.py#L475-L500",
+          "setup": "La demostración conserva las sesiones de la organización en la memoria del proceso. Los resultados dependen del procesamiento. El resumen y los momentos destacados pueden estar vacíos."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "signal-definition",
+      "label": "Consultar la definición de una señal",
+      "job": "Usar el identificador de un tipo de señal para consultar su definición, los umbrales y las características requeridas.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/pipeline/signals.py#L331-L351",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/v1/signals/types/{signal_type}",
+          "action": "read",
+          "access": "authenticated",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/api/routes/signals.py#L38-L56",
+          "setup": "Usa el valor del campo type de la lista de tipos."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "signal-groups",
+      "label": "Explorar los grupos de señales de la API",
+      "job": "Identificar los tipos incluidos en los grupos de señales temporales, espectrales y compuestas de la API.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/pipeline/signals.py#L331-L351",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/v1/signals/categories",
+          "action": "read",
+          "access": "authenticated",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/api/routes/signals.py#L60-L71",
+          "setup": "Los tres grupos de la API y los conteos de la herramienta local tienen alcances distintos. La herramienta local incluye también el grupo contextual."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "session-status",
+      "label": "Consultar el estado de una sesión",
+      "job": "Localizar las sesiones recientes de la organización por estado y revisar los detalles disponibles de una sesión.",
+      "audience": "workspace_member",
+      "lifecycle": "demo",
+      "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/api/routes/sessions.py#L99-L101",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/v1/sessions",
+          "action": "read",
+          "access": "authenticated",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/api/routes/sessions.py#L149-L173",
+          "setup": "La demostración conserva las sesiones de la organización en la memoria del proceso. Los resultados dependen del procesamiento. Usa el filtro de estado y el límite de resultados para consultar las sesiones más recientes."
+        },
+        {
+          "kind": "api",
+          "entry": "GET /api/v1/sessions/{session_id}",
+          "action": "read",
+          "access": "authenticated",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/subtext/blob/55e3283df1be93e81dd282ce3b4d08a229e8f7a7/src/subtext/api/routes/sessions.py#L192-L220",
+          "setup": "Usa un identificador de sesión de tu organización para comprobar su estado."
         }
       ],
       "offers": []
